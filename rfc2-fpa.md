@@ -76,7 +76,9 @@ arguments for the action.
     +  The action will write the resulting files inside the folder `tmp/xxx/output` which is
   bind to `/app/files/output` inside a container.
     + The action reads the `tmp/xxx/results.json` file (bind to `/app/files/results.json` for a docker action)
-      to know the naming convention of the output files enforced by the task payload.
+      to know the naming convention of the output files enforced by the task payload. Yet, sometimes it is possible
+      that no file naming is enforced inside the task payload. It is not possible to know how many files
+      result from the action. Then the actioner randomly name the resulting files.
     + The action writes into the `tmp/xxx/metadata.json` (bind to `/app/files/metadata.json` for a docker action) file the resulting from the action.
 - 
 - The actioner reads callback from the action
