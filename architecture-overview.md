@@ -1,15 +1,14 @@
-RFC1: CDN replacement concept
-===
+# Architecture Overview
 
-# Upload a non compressed file.
+## Upload a non compressed file.
 
 ![upload a non compressed file](./img/file_processing_storing_upload_not_compressed_file.jpg)
 
-# Upload a compressed archive file
+## Upload a compressed archive file
 
 ![upload a compressed file](./img/file_processing_storing_upload_compressed_file.jpg)
 
-# Download a paid or free file
+## Download a paid or free file
 
 ![Download a paid or free file](./img/file_processing_storing_download_file.jpg)
 

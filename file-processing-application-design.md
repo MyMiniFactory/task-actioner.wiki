@@ -1,5 +1,4 @@
-RFC2: File processing application design
-===
+# File processing application design
 
 The file processing application is thought in a way that it is an extensible application.
 The application can be extended using native action which relies on native packages, managed by the
@@ -8,7 +7,7 @@ can be local or located on a registry of the package manager.
 The application can also be extended using docker action based on Docker containers. In a same way repository
 of the docker image can be local or on a docker registry.
 
-# Structure of the code
+## Structure of the code
 
 ```
 fpa/
@@ -27,9 +26,9 @@ fpa/
 |__ tmp/
 ```
 
-# Root folder
+## Root folder
 
-## .env
+### .env
 
 This file contains the different urls to the api of the file storage service, MMF platform , the secrets
 associated to these apis and the uid, gid, name of the user running action inside docker container.
@@ -51,14 +50,14 @@ GID=
 UNAME=
 ```
 
-## consume
+### consume
 
 This file implements an AMQP comsumer which will get a task from a queue and transfer the payload of the task
 to the actioner.
 The payload of the task is a json containing the name of the action, the files to be processed and a list of
 arguments for the action.
 
-## actioner
+### actioner
 
 - The actioner take as an argument the payload of the task given by the consumer
 - Then the actioner creates a temporary work folder inside tmp/: tmp/xxx/ and two other temporary folders:
@@ -88,28 +87,28 @@ arguments for the action.
   and the metadata created by the action.
 - Then the actioner clean the temporary work folder.
 
-## actions/
+### actions/
 
 This folder contains all the local mmf-actions
 
 a mmf-action is either a docker-action, either a native-action
 
-### action-a/
+#### action-a/
 
 It contains the library of the action, written using the native language of the task actioner.
 
-### action-b/
+#### action-b/
 
 It contains: 
 - a README
 - a Dockerfile
 
-#### README
+##### README
 
 The readme contains information about the different files it can output and how to access it following the
 output files convention.
 
-#### Dockerfile
+##### Dockerfile
 
 The dockerfile of the docker image
 
@@ -144,13 +143,13 @@ ENTRYPOINT ["my_entrypoint"]
 
 ```
 
-# Workflow
+## Workflow
 
 ![File procesing workflow](./img/fpa.jpg)
 
-# Data structure
+## Data structure
 
-## Task payload
+### Task payload
 
 A JSON string
 
@@ -191,7 +190,7 @@ A JSON string
 }
 ```
 
-## results.json
+### results.json
 
 
 ```json
