@@ -176,12 +176,12 @@ A JSON string
     ],
     "outputFiles": {
         "key1": {
-            "location": "my location",
-            "name": "my name"
+            "location": "my/location",
+            "name": "my_name"
         },
         "key2": {
-            "location": "my location",
-            "name": "my name"
+            "location": "my/location",
+            "name": "my_name"
         },
         ...
     },
