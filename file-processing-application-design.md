@@ -1,3 +1,5 @@
+
+***
 # File processing application design
 
 The file processing application is thought in a way that it is an extensible application.
@@ -196,12 +198,12 @@ A JSON string
 ```json
 {
     "key1": {
-        "location": "my location",
-        "name": "my name"
+        "location": "my_location",
+        "name": "my_name"
     },
     "key2": {
-        "location": "my location",
-        "name": "my name"
+        "location": "my/location",
+        "name": "my_name"
     },
     ...
 }
