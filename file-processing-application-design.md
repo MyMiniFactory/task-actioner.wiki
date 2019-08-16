@@ -169,6 +169,7 @@ A JSON string
         },
         ...
     ],
+    "gpu": true,
     "args": [
         "arg1",
         "arg2",
