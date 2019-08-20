@@ -74,14 +74,14 @@ arguments for the action.
     + The tmp/xxx/ folder is mount as a volume with the binding: `/path/to/tmp/xxx:/app/files/`
     + The arguments of the command use by the launched container are the arguments of the action.
 - For both type of action:
-    +  The action will write the resulting files inside the folder `tmp/xxx/output` which is
-  bind to `/app/files/output` inside a container.
-    + The action reads the `tmp/xxx/results.json` file (bind to `/app/files/results.json` for a docker action)
-      to know the naming convention of the output files enforced by the task payload. Yet, sometimes it is possible
-      that no file naming is enforced inside the task payload. It is not possible to know how many files
-      result from the action. Then the actioner randomly name the resulting files.
-    + The action writes into the `tmp/xxx/metadata.json` (bind to `/app/files/metadata.json` for a docker action) file the resulting from the action.
-- 
+   +  The action will write the resulting files inside the folder tmp/xxx/output which is
+      bind to /app/files/output inside a container.
+   + The action reads the tmp/xxx/results.json file (bind to /app/files/results.json for a docker action)
+     to know the naming convention of the output files enforced by the task payload. Yet, sometimes it is possible
+     that no file naming is enforced inside the task payload. It is not possible to know how many files
+     result from the action. Then the actioner randomly name the resulting files.
+   + The action writes into the tmp/xxx/output/metadata.json (bind to /app/files/output/metadata.json for a docker action) file the resulting from the action.
+   + The action writes into the tmp/xxx/output/status.json (bind to /app/files/output/status.json for a docker action) file a live report of the process.
 - The actioner reads callback from the action
 - The actioner gives feedback to MMF api
 - Then the actioner push the resulting files to the file storage service.
@@ -206,6 +206,23 @@ A JSON string
     "key2": {
         "location": "my/location",
         "name": "my_name"
+    },
+    ...
+}
+```
+
+### status.json
+This file is used to give a live short report of the process.
+
+```json
+{
+   "step_name":{
+      "status":"done" or "in progress",
+      "progress": percentage representing the completion of the step
+   },
+   "step_name":{
+      "status":"done" or "in progress",
+      "progress": percentage representing the completion of the step
     },
     ...
 }
