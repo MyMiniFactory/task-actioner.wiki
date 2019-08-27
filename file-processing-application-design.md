@@ -11,55 +11,46 @@ of the docker image can be local or on a docker registry.
 
 ## Structure of the code
 
-```
-fpa/
-|__ action-list.conf
-|__ .env
-|__ actioner
-|__ consume
-|__ actions/
-|   |__ action-a/
-|   |   |__ README
-|   |   |__ main
-|   |
-|   |__ action-b/
-|       |__ README
-|       |__ Dockerfile
-|__ tmp/
-```
-
 ## Root folder
 
-### .env
-
-This file contains the different urls to the api of the file storage service, MMF platform , the secrets
-associated to these apis and the uid, gid, name of the user running action inside docker container.
-
-```env
-MMF_API_BASE_URL=
-MMF_API_SECRET_KEY=
-FILE_STORAGE_HOST=
-FILE_STORAGE_PORT=
-FILE_STORAGE_USE_SSL=
-FILE_STORAGE_SECRET_KEY=
-FILE_STORAGE_ACCESS_KEY=
-RABBITMQ_HOST=
-RABBITMQ_PORT=
-RABBITMQ_USER=
-RABBITMQ_PASSWORD=
-UID=
-GID=
-UNAME=
+```
+fpa/
+|__ bin/
+|__ src/
+|   |__ commands/
+|   |   |__ plugin/
+|   |   |   |__ add.js
+|   |   |
+|   |   |__ consume.js
+|   |   |__ install.js
+|   |
+|   |__ actioner.js
+|   |__ index.js
+|   |__ ta-util.js
+|
+|__ tests/
+|__ tmp/
+|__ actions.json
+|__ .env
 ```
 
-### consume
+#### bin/
 
-This file implements an AMQP comsumer which will get a task from a queue and transfer the payload of the task
-to the actioner.
-The payload of the task is a json containing the name of the action, the files to be processed and a list of
-arguments for the action.
+This folder contains the executable to use the command line interface
 
-### actioner
+#### src/
+
+The sources of the application
+
+##### index.js
+
+The entrypoint of the command line application
+
+##### ta-util.js
+
+A set of reused functions accross the code base of the application
+
+##### actioner.js
 
 - The actioner take as an argument the payload of the task given by the consumer
 - Then the actioner creates a temporary work folder inside tmp/: tmp/xxx/ and two other temporary folders:
@@ -89,17 +80,64 @@ arguments for the action.
   and the metadata created by the action.
 - Then the actioner clean the temporary work folder.
 
-### actions/
+#### commands/
 
-This folder contains all the local mmf-actions
+The folder containing the available commands of the command line interface
 
-a mmf-action is either a docker-action, either a native-action
+##### plugin/
 
-#### action-a/
+The folder contains the commands used for plugin management
+
+###### add.js
+
+This the part of the code used to add a plugin to the task-actioner
+
+##### consume.js
+
+This is the code for the command that create an AMQP comsumer which will get a task from a queue and transfer the payload of the task to the actioner.
+The payload of the task is a json containing the name of the action, the files to be processed and a list of
+arguments for the action.
+
+##### install.js
+
+This is the code of the command to run to install plugins based on the actions.json file.
+
+#### tests/
+
+The tests folder
+
+### .env
+
+This file contains the different urls to the api of the file storage service, MMF platform , the secrets
+associated to these apis and the uid, gid, name of the user running action inside docker container.
+
+```env
+MMF_API_BASE_URL=
+MMF_API_SECRET_KEY=
+FILE_STORAGE_HOST=
+FILE_STORAGE_PORT=
+FILE_STORAGE_USE_SSL=
+FILE_STORAGE_SECRET_KEY=
+FILE_STORAGE_ACCESS_KEY=
+RABBITMQ_HOST=
+RABBITMQ_PORT=
+RABBITMQ_USER=
+RABBITMQ_PASSWORD=
+UID=
+GID=
+UNAME=
+```
+
+## actions
+
+An action is either a docker action, either a native action
+
+### Native action
 
 It contains the library of the action, written using the native language of the task actioner.
+It must be an node module whose main function is exported as run() which takes as arguments, the arguments of the action contained inside the task payload and the workspace of the action.
 
-#### action-b/
+### Docker action
 
 It contains: 
 - a README
